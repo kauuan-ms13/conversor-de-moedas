@@ -9,6 +9,8 @@ function convertValues() {
     console.log(selectCurrency.value)
     const dolarToday = 5.77
     const euroToday = 6.15
+    const ieneToday = 0.035
+    const bathToday = 0.17
 
     const convertedValue = inputValue
 
@@ -24,6 +26,20 @@ function convertValues() {
             style: "currency",
             currency: "EUR"
         }).format(convertedValue / euroToday)
+    }
+
+    if(selectCurrency.value == "iene") {
+        valueConverted.innerHTML = new Intl.NumberFormat("ja-JP", { 
+            style: "currency",
+            currency: "JPY" 
+        }).format(convertedValue / ieneToday)
+    }
+
+    if(selectCurrency.value == "bath") {
+        valueConverted.innerHTML = new Intl.NumberFormat("th-TH", { 
+            style: "currency",
+            currency: "THB" 
+        }).format(convertedValue / bathToday)
     }
 
 
@@ -55,6 +71,18 @@ function changeCurrency() {
         currencyName.innerHTML = "dólar americano"
         bannerCurrency.src = "./assets/usaIMG.png"
         valueConverted.innerHTML = "$ 0,00"
+    }
+
+    if (selectCurrency.value == "iene") {
+        currencyName.innerHTML = "iene"
+        bannerCurrency.src = "./assets/japaoIMG.png"
+        valueConverted.innerHTML = "¥ 0,00"
+    }
+
+    if (selectCurrency.value == "bath") {
+        currencyName.innerHTML = "bath"
+        bannerCurrency.src = "./assets/thaiIMG.png"
+        valueConverted.innerHTML = "฿ 0,00"
     }
 
     convertValues()
